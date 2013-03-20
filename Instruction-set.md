@@ -1,3 +1,8 @@
+## Overview
+This processor is designed for small size, high clock speed, and simplicity.  There are 8 general purpose registers, each of which can contain a 16 bit value.  There are also 4 condition code flags (zero, negative, carry, and overflow), which are set by arithmetic operations and can be used for conditional branches. 
+
+The pipeline does perform bypassing of intermediate arithmetic results, but it does not have any form of interlocking. As such, it has two "branch delay slots," which is a fancy way of saying it will execute the next two instructions after a branch because the instructions are already in the pipeline. NOPs can be inserted to avoid side effects, or the code can be structured to take advantage of this. Likewise, loads have 2 cycles of latency.  If you attempt to access a load destination register within two instructions, it will not contain the correct value.
+
 ## Instruction Formats
 
 <table>
@@ -12,49 +17,90 @@
  <tr><td>jump to reg<td>1<td>1<td>1<td>link<td colspan=3>unused<td colspan=3>target<td colspan=6>unused
 </table>
 
-Operation field
+## Instruction Types
+### Arithmetic 
+These operations generally take two register inputs and a destination register.  They will in most cases set the condition code flags as the result of the operation.  For example:
+
+    add r1, r2, r3
+
+Arithmetic Operation field
 <table>
- <tr><td>and<td>0000<td>Bitwise logical and
- <tr><td>or<td>0001<td>Bitwise logical or
- <tr><td>shl<td>0010<td>Shift left one place
- <tr><td>shr<td>0011<td>Shift right once place
- <tr><td>add<td>0100<td>Add 
- <tr><td>sub<td>0101<td>Subtract
- <tr><td>xor<td>0110<td>Bitwise exclusive or
- <tr><td>not<td>0111<td>Logical negate
- <tr><td>rol<td>1010<td>Rotate left
- <tr><td>ror<td>1011<td>Rotate right
- <tr><td>adc<td>1100<td>Add with carry in
- <tr><td>sbc<td>1101<td>Subtract with borrow
+ <tr><td>Mnemonic<td>Code<td>Description<td>Flags Affected
+ <tr><td>and<td>0000<td>Bitwise logical and<td>ZN
+ <tr><td>or<td>0001<td>Bitwise logical or<td>ZN
+ <tr><td>shl<td>0010<td>Shift left one place. Zero will be loaded into low bit.<td>ZNC
+ <tr><td>shr<td>0011<td>Shift right once place. Zero will be loaded into high bit.<td>ZNC
+ <tr><td>add<td>0100<td>Add<td>ZNCO
+ <tr><td>sub<td>0101<td>Subtract<td>ZNCO
+ <tr><td>xor<td>0110<td>Bitwise exclusive or<td>ZN
+ <tr><td>not<td>0111<td>Logical negate<td>ZN
+ <tr><td>rol<td>1010<td>Rotate left. Carry flag will be loaded into low bit.<td>ZNC
+ <tr><td>ror<td>1011<td>Rotate right.  Carry flag will be loaded into high bit.<td>ZNC
+ <tr><td>adc<td>1100<td>Add with carry in<td>ZNC
+ <tr><td>sbc<td>1101<td>Subtract with borrow(carry flag)<td>ZNC
 </table>
 
+### Load
+load a 16 bit value from a memory location, with optional offset
+
+<pre>
+load r1, (r2)
+load r3, 12(r4)
+</pre>
+
+### Store
+Similar to load, except write back to memory
+
+### Addi
+Add a 6 bit signed immediate value to a register.  This can be used to fill in the low bits after a LUI instruction or for simple pointer/loop variable increment/decrement.
+
+### LUI
+Load upper immediate.  The 10 bits in this instruction are transferred to the upper bits of the destination register and the low 6 bits are set to 0s.
+
+### Conditional branch
+Branch conditionally to PC+signed offset encoded in instruction. If the flag indicated by the condition field is set, branch.  The 'inv' field will branch if the flag is clear.
 Condition Flags
 <table>
- <tr><td>zero<td>00
- <tr><td>negative<td>01
- <tr><td>carry<td>10
- <tr><td>overflow<td>11
+ <tr><td>zero<td>00<td>bzc/bzs
+ <tr><td>negative<td>01<td>bnc/bns
+ <tr><td>carry<td>10<td>bcc/bcs
+ <tr><td>overflow<td>11<td>boc/bos
 </table>
 
-## Overview
+Example:
+<pre>
+loop:  addi r1, r1, -1
+       bzc loop
+</pre>
 
-* There are 8 general purpose registers.
-* Call instructions will save the return address in r7
-* There are two branch delay slots (I think).  The next two instructions after a branch will execute. Fill will NOPs if that is undesired.
-* Loads have two cycles of latency.  The result will not be available until that number of instructions later.  Use NOPs or unrelated instructions to avoid a RAW hazard.
+### Unconditional branch
+Branch unconditionally to PC+signed offset encoded in instruction.  If the link bit is set, the return value will be saved in r7.  Otherwise, it will not be set.
+
+Example:
+<pre>
+  jump restart
+  call doit
+</pre>
+
+### Jump to register
+Same as unconditional branch, except use value inside register as destination instead of offset.
+
+<pre>
+   jump r7
+</pre>
 
 ## Memory map
 
 <pre>
-+------------------+
++------------------+  0000
 |  Local memory    |
-+------------------+
++------------------+  (local memory size)
 |  Shared memory   |
-+------------------+
++------------------+  (global memory size + local memory size)
 |                  |
 /                  /
 |                  |
-+------------------+
++------------------+  FC00
 | Device Registers |
-+------------------+
++------------------+  FFFF
 </pre>
