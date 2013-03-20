@@ -35,3 +35,10 @@ Condition Flags
  <tr><td>carry<td>10
  <tr><td>overflow<td>11
 </table>
+
+## Overview
+
+* There are 8 general purpose registers.
+* Call instructions will save the return address in r7
+* There are two branch delay slots (I think).  The next two instructions after a branch will execute. Fill will NOPs if that is undesired.
+* Loads have two cycles of latency.  The result will not be available until that number of instructions later.  Use NOPs or unrelated instructions to avoid a RAW hazard.
