@@ -94,7 +94,7 @@ Same as unconditional branch, except use value inside register as destination in
 <pre>
 +------------------+  0000
 |  Local memory    |
-+------------------+  0x8000
++------------------+  0x4000
 |  Global memory   |
 +------------------+  (global memory size)
 |                  |
