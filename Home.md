@@ -89,6 +89,10 @@ Same as unconditional branch, except use value inside register as destination in
    jump r7
 </pre>
 
+### Pseudo-ops
+
+ldi is a pseudo operation to load a 16 bit value into a register.  The assembler will convert it into a LUI/ADDI combination.
+
 ## Memory map
 
 <pre>
