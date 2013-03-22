@@ -108,3 +108,7 @@ ldi is a pseudo operation to load a 16 bit value into a register.  The assembler
 | Device Registers |
 +------------------+  FFFF
 </pre>
+
+## Hardware Mutexes
+
+Writing a one to a hardware mutex location will attempt to acquire it and writing a zero will release it if it is held by the owning core.  A core may read the location to determine if it has acquired the mutex: it will return one if so, zero if not.
