@@ -41,14 +41,14 @@ The pipeline does perform bypassing of intermediate arithmetic results, but it d
  <tr><td>call<td>label<td>Unconditional branch<td><td>link=1<td>Call to label (return address saved in r7)
  <tr><td>jumpr<td>reg<td>Jump to reg<td><td>link=0<td>Jump to address in register
  <tr><td>callr<td>reg<td>Jump to reg<td><td>link=1<td>Call to address in register (return address saved in r7)
- <tr><td>bcc<td>label<td>Conditional branch<td><td>6<td>Branch if carry flag clear
- <tr><td>bcs<td>label<td>Conditional branch<td><td>2<td>Branch if carry flag set
- <tr><td>bzc<td>label<td>Conditional branch<td><td>4<td>Branch if zero flag clear
- <tr><td>bzs<td>label<td>Conditional branch<td><td>0<td>Branch if zero flag set
- <tr><td>bnc<td>label<td>Conditional branch<td><td>5<td>Branch if negative flag clear
- <tr><td>bns<td>label<td>Conditional branch<td><td>1<td>Branch if negative flag set
- <tr><td>boc<td>label<td>Conditional branch<td><td>7<td>Branch if overflow flag clear
- <tr><td>bos<td>label<td>Conditional branch<td><td>3<td>Branch if overflow flag set
+ <tr><td>bcc<td>label<td>Cond branch<td><td>6<td>Branch if carry flag clear
+ <tr><td>bcs<td>label<td>Cond branch<td><td>2<td>Branch if carry flag set
+ <tr><td>bzc<td>label<td>Cond branch<td><td>4<td>Branch if zero flag clear
+ <tr><td>bzs<td>label<td>Cond branch<td><td>0<td>Branch if zero flag set
+ <tr><td>bnc<td>label<td>Cond branch<td><td>5<td>Branch if negative flag clear
+ <tr><td>bns<td>label<td>Cond branch<td><td>1<td>Branch if negative flag set
+ <tr><td>boc<td>label<td>Cond branch<td><td>7<td>Branch if overflow flag clear
+ <tr><td>bos<td>label<td>Cond branch<td><td>3<td>Branch if overflow flag set
 </table>
 
 1. Note that C and O bits are currently not implemented.  I guess that's technically a bug.
