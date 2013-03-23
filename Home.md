@@ -7,96 +7,65 @@ The pipeline does perform bypassing of intermediate arithmetic results, but it d
 
 <table>
  <tr><td><td>15<td>14<td>13<td>12<td>11<td>10<td>9<td>8<td>7<td>6<td>5<td>4<td>3<td>2<td>1<td>0
- <tr><td>arithmetic<td>0<td>0<td>0<td colspan=4>operation<td colspan=3>opb<td colspan=3>opa<td colspan=3>dest
- <tr><td>load<td>0<td>0<td>1<td colspan=7>offset<td colspan=3>ptr<td colspan=3>dest
- <tr><td>store<td>0<td>1<td>0<td colspan=4>offset h<td colspan=3>src<td colspan=3>ptr<td colspan=3>offset l
- <tr><td>addi<td>0<td>1<td>1<td colspan=7>immediate<td colspan=3>opa<td colspan=3>dest
- <tr><td>lui<td>1<td>0<td>0<td colspan=10>immediate<td colspan=3>dest
- <tr><td>cond branch<td>1<td>0<td>1<td>inv<td colspan=3>cond<td colspan=10>offset
- <tr><td>uncond branch<td>1<td>1<td>0<td>link<td colspan=12>offset
- <tr><td>jump to reg<td>1<td>1<td>1<td>link<td colspan=3>unused<td colspan=3>target<td colspan=6>unused
+ <tr><td>Arithmetic<td>0<td>0<td>0<td colspan=4>operation<td colspan=3>opb<td colspan=3>opa<td colspan=3>dest
+ <tr><td>Load<td>0<td>0<td>1<td colspan=7>offset<td colspan=3>ptr<td colspan=3>dest
+ <tr><td>Store<td>0<td>1<td>0<td colspan=4>offset h<td colspan=3>src<td colspan=3>ptr<td colspan=3>offset l
+ <tr><td>Addi<td>0<td>1<td>1<td colspan=7>immediate<td colspan=3>opa<td colspan=3>dest
+ <tr><td>Lui<td>1<td>0<td>0<td colspan=10>immediate<td colspan=3>dest
+ <tr><td>Conditional branch<td>1<td>0<td>1<td colspan=4>cond<td colspan=10>offset
+ <tr><td>Unconditional branch<td>1<td>1<td>0<td>link<td colspan=12>offset
+ <tr><td>Jump to reg<td>1<td>1<td>1<td>link<td colspan=3>unused<td colspan=3>target<td colspan=6>unused
 </table>
 
-## Instruction Types
-### Arithmetic 
-These operations generally take two register inputs and a destination register.  They will in most cases set the condition code flags as the result of the operation.  For example:
+## Instructions
 
-    add r1, r2, r3
-
-Arithmetic Operation field
 <table>
- <tr><td>Mnemonic<td>Code<td>Description<td>Flags Affected
- <tr><td>and<td>0000<td>Bitwise logical and<td>ZN
- <tr><td>or<td>0001<td>Bitwise logical or<td>ZN
- <tr><td>shl<td>0010<td>Shift left one place. Zero will be loaded into low bit.<td>ZNC
- <tr><td>shr<td>0011<td>Shift right once place. Zero will be loaded into high bit.<td>ZNC
- <tr><td>add<td>0100<td>Add<td>ZNCO
- <tr><td>sub<td>0101<td>Subtract<td>ZNCO
- <tr><td>xor<td>0110<td>Bitwise exclusive or<td>ZN
- <tr><td>not<td>0111<td>Logical negate<td>ZN
- <tr><td>rol<td>1010<td>Rotate left. Carry flag will be loaded into low bit.<td>ZNC
- <tr><td>ror<td>1011<td>Rotate right.  Carry flag will be loaded into high bit.<td>ZNC
- <tr><td>adc<td>1100<td>Add with carry in<td>ZNC
- <tr><td>sbc<td>1101<td>Subtract with borrow(carry flag)<td>ZNC
+ <tr><th>Name<th>Params<th>Instruction Format<th>Flags Affected<th>operation/cond/<th>Description
+ <tr><td>and<td>dest, srca, srcb<td>Arithmetic<td>NZ<td>0<td>Bitwise logical and
+ <tr><td>or<td>dest, srca, srcb<td>Arithmetic<td>NZ<td>1<td>Bitwise logical or
+ <tr><td>shl<td>dest, srca<td>Arithmetic<td>CNZ<td>2<td>Logical shift left one position
+ <tr><td>shr<td>dest, srca<td>Arithmetic<td>CNZ<td>3<td>Logical shift right one position
+ <tr><td>add<td>dest, srca, srcb<td>Arithmetic<td>CNZ<td>4<td>Add without carry
+ <tr><td>sub<td>dest, srca, srcb<td>Arithmetic<td>CNZ<td>5<td>Subtract without carry
+ <tr><td>xor<td>dest, srca, srcb<td>Arithmetic<td>NZ<td>6<td>Bitwise logical exclusive or
+ <tr><td>not<td>dest, srca<td>Arithmetic<td>NZ<td>7<td>Bitwise logical not
+ <tr><td>adc<td>dest, srca, srcb<td>Arithmetic<td>CNZ<td>8<td>Add with carry in
+ <tr><td>sbc<td>dest, srca, srcb<td>Arithmetic<td>CNZ<td>9<td>Subtract with carry[borrow] in
+ <tr><td>rol<td>dest, srca<td>Arithmetic<td>NZ<td>10<td>Rotate left (carry bit loaded into LSB)
+ <tr><td>ror<td>dest, srca<td>Arithmetic<td>NZ<td>11<td>Rotate right (carry bit loaded into MSB)
+ <tr><td>load<td>dest, [offset](ptr)<td>Load<td><td><td>Load word
+ <tr><td>store<td>src, [offset](ptr)<td>Store<td><td><td>Store word
+ <tr><td>addi<td>dest, srca, immediate<td>Addi<td>CZNO<sup>1</sup><td><td>Add signed immediate value -31 to 31
+ <tr><td>lui<td>dest, immediate<td>Lui<td><td><td>Load upper immediate. Value is loaded into top 10 bits of dest.  Low 6 bits are cleared.
+ <tr><td>jump<td>label<td>Unconditional branch<td><td>link=0<td>Jump to label
+ <tr><td>call<td>label<td>Unconditional branch<td><td>link=1<td>Call to label (return address saved in r7)
+ <tr><td>jumpr<td>reg<td>Jump to reg<td><td>link=0<td>Jump to address in register
+ <tr><td>callr<td>reg<td>Jump to reg<td><td>link=1<td>Call to address in register (return address saved in r7)
+ <tr><td>bcc<td>label<td>Conditional branch<td><td>6<td>Branch if carry flag clear
+ <tr><td>bcs<td>label<td>Conditional branch<td><td>2<td>Branch if carry flag set
+ <tr><td>bzc<td>label<td>Conditional branch<td><td>4<td>Branch if zero flag clear
+ <tr><td>bzs<td>label<td>Conditional branch<td><td>0<td>Branch if zero flag set
+ <tr><td>bnc<td>label<td>Conditional branch<td><td>5<td>Branch if negative flag clear
+ <tr><td>bns<td>label<td>Conditional branch<td><td>1<td>Branch if negative flag set
+ <tr><td>boc<td>label<td>Conditional branch<td><td>7<td>Branch if overflow flag clear
+ <tr><td>bos<td>label<td>Conditional branch<td><td>3<td>Branch if overflow flag set
 </table>
 
-### Load
-load a 16 bit value from a memory location, with optional offset
+1. Note that C and O bits are currently not implemented.  I guess that's technically a bug.
 
-<pre>
-load r1, (r2)
-load r3, 12(r4)
-</pre>
-
-### Store
-Similar to load, except write back to memory
-
-### Addi
-Add a 6 bit signed immediate value to a register.  This can be used to fill in the low bits after a LUI instruction or for simple pointer/loop variable increment/decrement.
-
-### LUI
-Load upper immediate.  The 10 bits in this instruction are transferred to the upper bits of the destination register and the low 6 bits are set to 0s.
-
-### Conditional branch
-Branch conditionally to PC+signed offset encoded in instruction. If the flag indicated by the condition field is set, branch.  The 'inv' field will branch if the flag is clear.
-Condition Flags
+## Pseudo Ops
 <table>
- <tr><td>zero<td>00<td>bzc/bzs
- <tr><td>negative<td>01<td>bnc/bns
- <tr><td>carry<td>10<td>bcc/bcs
- <tr><td>overflow<td>11<td>boc/bos
+ <tr><td>ldi<td>immediate<td>Load 16-bit immediate into register (creates LDI/ADDI pair)
+ <tr><td>nop<td><td>No-operation (and r0, r0, r0)
+ <tr><td>lea<td>label<td>Load effective address of label into register
 </table>
-
-Example:
-<pre>
-loop:  addi r1, r1, -1
-       bzc loop
-</pre>
-
-### Unconditional branch
-Branch unconditionally to PC+signed offset encoded in instruction.  If the link bit is set, the return value will be saved in r7.  Otherwise, it will not be set.
-
-Example:
-<pre>
-  jump restart
-  call doit
-</pre>
-
-### Jump to register
-Same as unconditional branch, except use value inside register as destination instead of offset.
-
-<pre>
-   jump r7
-</pre>
-
-### Pseudo-ops
-
-ldi is a pseudo operation to load a 16 bit value into a register.  The assembler will convert it into a LUI/ADDI combination.
 
 ## Memory map
 
 <pre>
-+------------------+  0000
++------------------+  0x0000
+|     Boot ROM     |
++------------------+  0x0010
 |  Local memory    |
 +------------------+  0x4000
 |  Global memory   |
@@ -108,6 +77,10 @@ ldi is a pseudo operation to load a 16 bit value into a register.  The assembler
 | Device Registers |
 +------------------+  FFFF
 </pre>
+
+Note that Internally, the processor is a harvard architecture. Instructions and data are fetched on independent busses.  For the most part, the address spaces look the same.  However, the instruction bus cannot access global memory.
+
+When each core comes out of reset, it begins executing code at address 0 in its local address space.  A small ROM at that location contains copies the program from global memory into local memory at address 16, then branches to it.
 
 ## Hardware Mutexes
 
