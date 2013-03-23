@@ -21,21 +21,21 @@ The pipeline does perform bypassing of intermediate arithmetic results, but it d
 
 <table>
  <tr><th>Name<th>Params<th>Instruction Format<th>Flags Affected<th>operation/cond/<th>Description
- <tr><td>and<td>dest, srca, srcb<td>Arithmetic<td>NZ<td>0<td>Bitwise logical and
- <tr><td>or<td>dest, srca, srcb<td>Arithmetic<td>NZ<td>1<td>Bitwise logical or
- <tr><td>shl<td>dest, srca<td>Arithmetic<td>CNZ<td>2<td>Logical shift left one position
- <tr><td>shr<td>dest, srca<td>Arithmetic<td>CNZ<td>3<td>Logical shift right one position
- <tr><td>add<td>dest, srca, srcb<td>Arithmetic<td>CNZO<td>4<td>Add without carry
- <tr><td>sub<td>dest, srca, srcb<td>Arithmetic<td>CNZO<td>5<td>Subtract without carry
- <tr><td>xor<td>dest, srca, srcb<td>Arithmetic<td>NZ<td>6<td>Bitwise logical exclusive or
- <tr><td>not<td>dest, srca<td>Arithmetic<td>NZ<td>7<td>Bitwise logical not
- <tr><td>adc<td>dest, srca, srcb<td>Arithmetic<td>CNZO<td>8<td>Add with carry in
- <tr><td>sbc<td>dest, srca, srcb<td>Arithmetic<td>CNZO<td>9<td>Subtract with carry[borrow] in
- <tr><td>rol<td>dest, srca<td>Arithmetic<td>NZ<td>10<td>Rotate left (carry bit loaded into LSB)
- <tr><td>ror<td>dest, srca<td>Arithmetic<td>NZ<td>11<td>Rotate right (carry bit loaded into MSB)
+ <tr><td>and<td>dest, opa, opb<td>Arithmetic<td>NZ<td>0<td>Bitwise logical and
+ <tr><td>or<td>dest, opa, opb<td>Arithmetic<td>NZ<td>1<td>Bitwise logical or
+ <tr><td>shl<td>dest, opa<td>Arithmetic<td>CNZ<td>2<td>Logical shift left one position
+ <tr><td>shr<td>dest, opa<td>Arithmetic<td>CNZ<td>3<td>Logical shift right one position
+ <tr><td>add<td>dest, opa, opb<td>Arithmetic<td>CNZO<td>4<td>Add without carry
+ <tr><td>sub<td>dest, opa, opb<td>Arithmetic<td>CNZO<td>5<td>Subtract without carry
+ <tr><td>xor<td>dest, opa, opb<td>Arithmetic<td>NZ<td>6<td>Bitwise logical exclusive or
+ <tr><td>not<td>dest, opa<td>Arithmetic<td>NZ<td>7<td>Bitwise logical not
+ <tr><td>adc<td>dest, opa, opb<td>Arithmetic<td>CNZO<td>8<td>Add with carry in
+ <tr><td>sbc<td>dest, opa, opb<td>Arithmetic<td>CNZO<td>9<td>Subtract with carry[borrow] in
+ <tr><td>rol<td>dest, opa<td>Arithmetic<td>NZ<td>10<td>Rotate left (carry bit loaded into LSB)
+ <tr><td>ror<td>dest, opa<td>Arithmetic<td>NZ<td>11<td>Rotate right (carry bit loaded into MSB)
  <tr><td>load<td>dest, [offset](ptr)<td>Load<td><td><td>Load word
  <tr><td>store<td>src, [offset](ptr)<td>Store<td><td><td>Store word
- <tr><td>addi<td>dest, srca, immediate<td>Addi<td>CZNO<sup>1</sup><td><td>Add signed immediate value -31 to 31
+ <tr><td>addi<td>dest, opa, immediate<td>Addi<td>CZNO<sup>1</sup><td><td>Add signed immediate value -31 to 31
  <tr><td>lui<td>dest, immediate<td>Lui<td><td><td>Load upper immediate. Value is loaded into top 10 bits of dest.  Low 6 bits are cleared.
  <tr><td>jump<td>label<td>Unconditional branch<td><td>link=0<td>Jump to label
  <tr><td>call<td>label<td>Unconditional branch<td><td>link=1<td>Call to label (return address saved in r7)
