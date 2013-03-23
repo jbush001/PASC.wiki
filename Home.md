@@ -35,7 +35,7 @@ The pipeline does perform bypassing of intermediate arithmetic results, but it d
  <tr><td>ror<td>dest, opa<td>Arithmetic<td>NZ<td>11<td>Rotate right (carry bit loaded into MSB)
  <tr><td>load<td>dest, [offset](ptr)<td>Load<td><td><td>Load word
  <tr><td>store<td>src, [offset](ptr)<td>Store<td><td><td>Store word
- <tr><td>addi<td>dest, opa, immediate<td>Addi<td>CZNO<sup>1</sup><td><td>Add signed immediate value -31 to 31
+ <tr><td>addi<td>dest, opa, immediate<td>Addi<td>ZN<sup>1</sup><td><td>Add signed immediate value -31 to 31
  <tr><td>lui<td>dest, immediate<td>Lui<td><td><td>Load upper immediate. Value is loaded into top 10 bits of dest.  Low 6 bits are cleared.
  <tr><td>jump<td>label<td>Unconditional branch<td><td>link=0<td>Jump to label
  <tr><td>call<td>label<td>Unconditional branch<td><td>link=1<td>Call to label (return address saved in r7)
@@ -51,7 +51,7 @@ The pipeline does perform bypassing of intermediate arithmetic results, but it d
  <tr><td>bos<td>label<td>Cond branch<td><td>3<td>Branch if overflow flag set
 </table>
 
-1. Note that C and O bits are currently not implemented.  I guess that's technically a bug.
+1. This instruction should also update C and O flags, but that currently is not hooked up.
 
 ## Pseudo Ops
 <table>
