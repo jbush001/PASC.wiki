@@ -25,12 +25,12 @@ The pipeline does perform bypassing of intermediate arithmetic results, but it d
  <tr><td>or<td>dest, srca, srcb<td>Arithmetic<td>NZ<td>1<td>Bitwise logical or
  <tr><td>shl<td>dest, srca<td>Arithmetic<td>CNZ<td>2<td>Logical shift left one position
  <tr><td>shr<td>dest, srca<td>Arithmetic<td>CNZ<td>3<td>Logical shift right one position
- <tr><td>add<td>dest, srca, srcb<td>Arithmetic<td>CNZ<td>4<td>Add without carry
- <tr><td>sub<td>dest, srca, srcb<td>Arithmetic<td>CNZ<td>5<td>Subtract without carry
+ <tr><td>add<td>dest, srca, srcb<td>Arithmetic<td>CNZO<td>4<td>Add without carry
+ <tr><td>sub<td>dest, srca, srcb<td>Arithmetic<td>CNZO<td>5<td>Subtract without carry
  <tr><td>xor<td>dest, srca, srcb<td>Arithmetic<td>NZ<td>6<td>Bitwise logical exclusive or
  <tr><td>not<td>dest, srca<td>Arithmetic<td>NZ<td>7<td>Bitwise logical not
- <tr><td>adc<td>dest, srca, srcb<td>Arithmetic<td>CNZ<td>8<td>Add with carry in
- <tr><td>sbc<td>dest, srca, srcb<td>Arithmetic<td>CNZ<td>9<td>Subtract with carry[borrow] in
+ <tr><td>adc<td>dest, srca, srcb<td>Arithmetic<td>CNZO<td>8<td>Add with carry in
+ <tr><td>sbc<td>dest, srca, srcb<td>Arithmetic<td>CNZO<td>9<td>Subtract with carry[borrow] in
  <tr><td>rol<td>dest, srca<td>Arithmetic<td>NZ<td>10<td>Rotate left (carry bit loaded into LSB)
  <tr><td>ror<td>dest, srca<td>Arithmetic<td>NZ<td>11<td>Rotate right (carry bit loaded into MSB)
  <tr><td>load<td>dest, [offset](ptr)<td>Load<td><td><td>Load word
