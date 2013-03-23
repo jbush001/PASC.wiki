@@ -63,11 +63,11 @@ The pipeline does perform bypassing of intermediate arithmetic results, but it d
 ## Memory map
 
 <pre>
-+------------------+  0x0000
++------------------+  0000
 |     Boot ROM     |
-+------------------+  0x0010
++------------------+  0010
 |  Local memory    |
-+------------------+  0x4000
++------------------+  4000
 |  Global memory   |
 +------------------+  (global memory size)
 |                  |
@@ -78,9 +78,11 @@ The pipeline does perform bypassing of intermediate arithmetic results, but it d
 +------------------+  FFFF
 </pre>
 
-Note that Internally, the processor is a harvard architecture. Instructions and data are fetched on independent busses.  For the most part, the address spaces look the same.  However, the instruction bus cannot access global memory.
+Note that Internally, the processor is a harvard architecture. Instructions and data are fetched on independent busses.  For the most part, however, the address spaces access the same memory.  One exception is that the instruction bus cannot access global memory or device registers.
 
-When each core comes out of reset, it begins executing code at address 0 in its local address space.  A small ROM at that location contains copies the program from global memory into local memory at address 16, then branches to it.
+When each core comes out of reset, it begins executing code at address 0 in its local address space.  A small chunk of ROM at that location contains copies the program from global memory into local memory at address 16, then branches to it.
+
+(Currently, the ROM is emulated using $readmemh into each local memory)
 
 ## Hardware Mutexes
 
