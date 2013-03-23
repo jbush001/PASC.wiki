@@ -78,7 +78,7 @@ The pipeline does perform bypassing of intermediate arithmetic results, but it d
 +------------------+  FFFF
 </pre>
 
-Note that Internally, the processor is a harvard architecture. Instructions and data are fetched on independent busses.  For the most part, the address spaces are the same. One exception is that the instruction bus cannot access global memory or device registers.
+Note that the processor is a harvard architecture internally. Instructions and data are fetched on independent buses.  For the most part, the address spaces are the same, the excepting being that the instruction bus cannot access global memory or device registers.
 
 When each core comes out of reset, it begins executing code at address 0 in its local address space.  A small ROM bootloader at that location copies the program from global memory into local memory at address 0x10, then begins executing it.
 
