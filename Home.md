@@ -7,14 +7,14 @@ The pipeline does perform bypassing of intermediate arithmetic results, but it d
 
 <table>
  <tr><td><td>15<td>14<td>13<td>12<td>11<td>10<td>9<td>8<td>7<td>6<td>5<td>4<td>3<td>2<td>1<td>0
- <tr><td>Arithmetic<td>0<td>0<td>0<td colspan=4>operation<td colspan=3>opb<td colspan=3>opa<td colspan=3>dest
- <tr><td>Load<td>0<td>0<td>1<td colspan=7>offset<td colspan=3>ptr<td colspan=3>dest
- <tr><td>Store<td>0<td>1<td>0<td colspan=4>offset h<td colspan=3>src<td colspan=3>ptr<td colspan=3>offset l
- <tr><td>Addi<td>0<td>1<td>1<td colspan=7>immediate<td colspan=3>opa<td colspan=3>dest
- <tr><td>Lui<td>1<td>0<td>0<td colspan=10>immediate<td colspan=3>dest
- <tr><td>Conditional branch<td>1<td>0<td>1<td colspan=4>cond<td colspan=10>offset
- <tr><td>Unconditional branch<td>1<td>1<td>0<td>link<td colspan=12>offset
- <tr><td>Jump to reg<td>1<td>1<td>1<td>link<td colspan=3>unused<td colspan=3>target<td colspan=6>unused
+ <tr><td>Arithmetic<td>0<td>0<td>0<td colspan=4><center>operation</center><td colspan=3><center>opb</center><td colspan=3><center>opa</center><td colspan=3><center>dest</center>
+ <tr><td>Load<td>0<td>0<td>1<td colspan=7><center>offset</center><td colspan=3><center>ptr</center><td colspan=3><center>dest</center>
+ <tr><td>Store<td>0<td>1<td>0<td colspan=4><center>offset h</center><td colspan=3><center>src</center><td colspan=3><center>ptr</center><td colspan=3><center>offset l</center>
+ <tr><td>Addi<td>0<td>1<td>1<td colspan=7><center>immediate</center><td colspan=3><center>opa</center><td colspan=3><center>dest</center>
+ <tr><td>Lui<td>1<td>0<td>0<td colspan=10><center>immediate</center><td colspan=3><center>dest</center>
+ <tr><td>Conditional branch<td>1<td>0<td>1<td colspan=4><center>cond</center><td colspan=10><center>offset</center>
+ <tr><td>Unconditional branch<td>1<td>1<td>0<td><center>link</center><td colspan=12><center>offset</center>
+ <tr><td>Jump to reg<td>1<td>1<td>1<td>link<td colspan=3><center><i>unused</i></center><td colspan=3><center>target</center><td colspan=6><i><center>unused</center></i>
 </table>
 
 ## Instructions
@@ -35,7 +35,7 @@ The pipeline does perform bypassing of intermediate arithmetic results, but it d
  <tr><td>ror<td>dest, opa<td>Arithmetic<td>NZ<td>11<td>Rotate right (carry bit loaded into MSB)
  <tr><td>load<td>dest, [offset](ptr)<td>Load<td><td><td>Load word
  <tr><td>store<td>src, [offset](ptr)<td>Store<td><td><td>Store word
- <tr><td>addi<td>dest, opa, immediate<td>Addi<td>ZN<sup>1</sup><td><td>Add signed immediate value -31 to 31
+ <tr><td>addi<td>dest, opa, immediate<td>Addi<td>NZ<sup>1</sup><td><td>Add signed immediate value -31 to 31
  <tr><td>lui<td>dest, immediate<td>Lui<td><td><td>Load upper immediate. Value is loaded into top 10 bits of dest.  Low 6 bits are cleared.
  <tr><td>jump<td>label<td>Unconditional branch<td><td>link=0<td>Jump to label
  <tr><td>call<td>label<td>Unconditional branch<td><td>link=1<td>Call to label (return address saved in r7)
@@ -78,11 +78,9 @@ The pipeline does perform bypassing of intermediate arithmetic results, but it d
 +------------------+  FFFF
 </pre>
 
-Note that the processor is a harvard architecture internally. Instructions and data are fetched on independent buses.  For the most part, the address spaces are the same, the excepting being that the instruction bus cannot access global memory or device registers.
+Note that the processor utilizes a Harvard architecture: there are separate buses for instructions and data.  For the most part, the address spaces are the same, except the instruction bus cannot access global memory or device registers.
 
-When each core comes out of reset, it begins executing code at address 0 in its local address space.  A small ROM bootloader at that location copies the program from global memory into local memory at address 0x10, then begins executing it.
-
-(Currently, the ROM is emulated using $readmemh into each local memory)
+When the cores come out of reset, they begin executing code at address 0 in their local address space.  A small ROM bootloader at that location copies the program from global memory into local memory immediately after the bootloader and then executes it.
 
 ## Hardware Mutexes
 
