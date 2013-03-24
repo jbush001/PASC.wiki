@@ -1,7 +1,19 @@
 ## Overview
-This processor is designed for small size, high clock speed, and simplicity.  There are 8 general purpose registers, each of which can contain a 16 bit value.  There are also 4 condition code flags (zero, negative, carry, and overflow), which are set by arithmetic operations and can be used for conditional branches. 
+This processor is designed for small size, high clock speed, and simplicity.  Each core has 8 general purpose registers, each of which can contain a 16 bit value.  There are also 4 condition code flags (zero, negative, carry, and overflow), which are set by arithmetic operations and can be used for conditional branches. 
 
 The pipeline does perform bypassing of intermediate arithmetic results, but it does not have any form of interlocking. As such, it has two "branch delay slots," which is a fancy way of saying it will execute the next two instructions after a branch because the instructions are already in the pipeline. NOPs can be inserted to avoid side effects, or the code can be structured to take advantage of this. Likewise, loads have 2 cycles of latency.  If you attempt to access a load destination register within two instructions, it will not contain the correct value.
+
+Each core utilizes a four stage pipeline:
+- Instruction fetch: The address of the next instruction is issued to local memory. Local memory is dual ported, so the instruction fetch stage has its own read port.  Local memory has one cycle of latency, so the instruction will be available in the next stage.
+- Instruction decode: Issues register addresses to the register file and decodes immediate operand.  The register file has one cycle of latency, so the values will be available in the next stage.
+- Execute: Bypasses register results from later stages of pipeline. Detects branches. Performs arithmetic. Issues read/write requests to data memory (which can either be local or shared memory).  Reads from memory have one cycle of latency and will be available in the next stage.
+- Writeback: Selects between arithmetic or memory result, depending on instruction type. Signals writeback to register file.
+
+There is a global stall signal which will disable clocks to the flops between each stage when asserted.  The stall signal is asserted when the pipeline is attempting a data memory access to shared memory (read or write) and the shared_ready signal is not asserted.
+
+The current configuration has 8 cores, but more are certainly possible (even on my relatively low end FPGA, it appears at least 16 should fit comfortably).
+
+Currently, a fixed arbitration scheme is used for access to shared memory. Each cycle, a different core is selected and granted access.  If a shared memory access is not pending, that cycle is wasted.  There is a configuration option to enable a more sophisticated arbiter that grants access to the first requesting unit with round robin priority (this can be enabled by commenting out the STATIC_ARBITRATION define in rtl/core/cluster.v).  However, has a significant negative clock speed impact because of the long path of the request/ready signals going through the interconnect and back to the cores.
 
 ## Instruction Formats
 
@@ -69,10 +81,6 @@ The pipeline does perform bypassing of intermediate arithmetic results, but it d
 |  Local memory    |
 +------------------+  4000
 |  Global memory   |
-+------------------+  (global memory size)
-|                  |
-/                  /
-|                  |
 +------------------+  FC00
 | Device Registers |
 +------------------+  FFFF
