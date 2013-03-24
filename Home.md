@@ -4,10 +4,10 @@ This processor is designed for small size, high clock speed, and simplicity.  Ea
 The pipeline does perform bypassing of intermediate arithmetic results, but it does not have any form of interlocking. As such, it has two "branch delay slots," which is a fancy way of saying it will execute the next two instructions after a branch because the instructions are already in the pipeline. NOPs can be inserted to avoid side effects, or the code can be structured to take advantage of this. Likewise, loads have 2 cycles of latency.  If you attempt to access a load destination register within two instructions, it will not contain the correct value.
 
 Each core utilizes a four stage pipeline:
-- Instruction fetch: The address of the next instruction is issued to local memory. Local memory is dual ported, so the instruction fetch stage has its own read port.  Local memory has one cycle of latency, so the instruction will be available in the next stage.
-- Instruction decode: Issues register addresses to the register file and decodes immediate operand.  The register file has one cycle of latency, so the values will be available in the next stage.
-- Execute: Bypasses register results from later stages of pipeline. Detects branches. Performs arithmetic. Issues read/write requests to data memory (which can either be local or shared memory).  Reads from memory have one cycle of latency and will be available in the next stage.
-- Writeback: Selects between arithmetic or memory result, depending on instruction type. Signals writeback to register file.
+* **Instruction fetch** The address of the next instruction is issued to local memory. Local memory is dual ported, so the instruction fetch stage has its own read port.  Local memory has one cycle of latency, so the instruction will be available in the next stage.
+* **Instruction decode** Issues register addresses to the register file and decodes immediate operand.  The register file has one cycle of latency, so the values will be available in the next stage.
+* **Execute** Bypasses register results from later stages of pipeline. Detects branches. Performs arithmetic. Issues read/write requests to data memory (which can either be local or shared memory).  Reads from memory have one cycle of latency and will be available in the next stage.
+* **Writeback** Selects between arithmetic or memory result, depending on instruction type. Signals writeback to register file.
 
 There is a global stall signal which will disable clocks to the flops between each stage when asserted.  The stall signal is asserted when the pipeline is attempting a data memory access to shared memory (read or write) and the shared_ready signal is not asserted.
 
