@@ -1,5 +1,7 @@
 ## Overview
-This processor is designed for small size, high clock speed, and simplicity.  Each core has 8 general purpose registers, each of which can contain a 16 bit value.  There are also 4 condition code flags (zero, negative, carry, and overflow), which are set by arithmetic operations and can be used for conditional branches. 
+This is a simple multi-core embedded processor. There are a number of independent 16-bit RISC cores each with a small chunk of local memory.  Cores can access a shared memory segment on a round-robin basis. 
+
+Each core has 8 general purpose registers, each of which can contain a 16 bit value.  There are also 4 condition code flags (zero, negative, carry, and overflow), which are set by arithmetic operations and can be used for conditional branches. 
 
 The pipeline does perform bypassing of intermediate arithmetic results, but it does not have any form of interlocking. As such, it has two "branch delay slots," which is a fancy way of saying it will execute the next two instructions after a branch because the instructions are already in the pipeline. NOPs can be inserted to avoid side effects, or the code can be structured to take advantage of this. Likewise, loads have 2 cycles of latency.  If you attempt to access a load destination register within two instructions, it will not contain the correct value.
 
