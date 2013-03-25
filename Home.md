@@ -41,10 +41,10 @@ Currently, a fixed arbitration scheme is used for access to shared memory. Each 
  <tr><td>sub<td>dest, opa, opb<td>Arithmetic<td>CNZO<td>5<td>Subtract without carry
  <tr><td>xor<td>dest, opa, opb<td>Arithmetic<td>NZ<td>6<td>Bitwise logical exclusive or
  <tr><td>not<td>dest, opa<td>Arithmetic<td>NZ<td>7<td>Bitwise logical not
- <tr><td>adc<td>dest, opa, opb<td>Arithmetic<td>CNZO<td>8<td>Add with carry in
- <tr><td>sbc<td>dest, opa, opb<td>Arithmetic<td>CNZO<td>9<td>Subtract with carry[borrow] in
  <tr><td>rol<td>dest, opa<td>Arithmetic<td>NZ<td>10<td>Rotate left (carry bit loaded into LSB)
  <tr><td>ror<td>dest, opa<td>Arithmetic<td>NZ<td>11<td>Rotate right (carry bit loaded into MSB)
+ <tr><td>adc<td>dest, opa, opb<td>Arithmetic<td>CNZO<td>12<td>Add with carry in
+ <tr><td>sbc<td>dest, opa, opb<td>Arithmetic<td>CNZO<td>13<td>Subtract with carry[borrow] in
  <tr><td>load<td>dest, [offset](ptr)<td>Load<td><td><td>Load word
  <tr><td>store<td>src, [offset](ptr)<td>Store<td><td><td>Store word
  <tr><td>addi<td>dest, opa, immediate<td>Addi<td>NZ<sup>1</sup><td><td>Add signed immediate value -31 to 31
