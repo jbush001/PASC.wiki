@@ -1,5 +1,5 @@
 ## Overview
-This is a simple multi-core embedded processor. There are a number of independent 16-bit RISC cores each with a small chunk of local memory.  Cores can access a shared memory segment on a round-robin basis. 
+This is a simple multi-core embedded processor. There are a eight independent 16-bit RISC cores each with a small chunk of local memory.  Cores can access a shared memory segment on a round-robin basis. 
 
 Each core has 8 general purpose registers, each of which can contain a 16 bit value.  There are also 4 condition code flags (zero, negative, carry, and overflow), which are set by arithmetic operations and can be used for conditional branches. 
 
@@ -12,10 +12,6 @@ Each core utilizes a four stage pipeline:
 * **Writeback** Selects between arithmetic or memory result, depending on instruction type. Signals writeback to register file.
 
 There is a global stall signal which will disable clocks to the flops between each stage when asserted.  The stall signal is asserted when the pipeline is attempting a data memory access to shared memory (read or write) and the shared_ready signal is not asserted.
-
-The current configuration has 8 cores, but more are certainly possible (even on my relatively low end FPGA, it appears at least 16 should fit comfortably).
-
-Currently, a fixed arbitration scheme is used for access to shared memory. Each cycle, a different core is selected and granted access.  If a shared memory access is not pending, that cycle is wasted.  There is a configuration option to enable a more sophisticated arbiter that grants access to the first requesting unit with round robin priority (this can be enabled by commenting out the STATIC_ARBITRATION define in rtl/core/cluster.v).  However, has a significant negative clock speed impact because of the long path of the request/ready signals going through the interconnect and back to the cores.
 
 ## Instruction Formats
 
