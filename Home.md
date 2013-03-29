@@ -1,5 +1,5 @@
 ## Overview
-This is a simple multi-core embedded processor. There are a eight independent 16-bit RISC cores each with a small chunk of local memory.  Cores can access a shared memory segment on a round-robin basis. 
+This is a simple multi-core embedded processor. There are a 16 independent RISC cores each with 512 words of local memory.  Cores can access a 1024 word shared memory segment on a round-robin basis. 
 
 Each core has 8 general purpose registers, each of which can contain a 16 bit value.  There are also 4 condition code flags (zero, negative, carry, and overflow), which are set by arithmetic operations and can be used for conditional branches. 
 
