@@ -1,17 +1,17 @@
 ## Overview
-This is a simple multi-core embedded processor. There are a 16 independent RISC cores each with 512 words of local memory.  Cores can access a 1024 word shared memory segment on a round-robin basis. 
+This is a simple multi-core embedded processor. It contains 16 independent RISC cores, each with 512 words of local memory.  Cores can also access a 1024 word shared memory segment on a round-robin basis. 
 
-Each core has 8 general purpose registers, each of which can contain a 16 bit value.  There are also 4 condition code flags (zero, negative, carry, and overflow), which are set by arithmetic operations and can be used for conditional branches. 
+Each core has 8 general purpose registers, each of which can contain a 16 bit value.  There are also 4 condition code flags (zero, negative, carry, and overflow). These are set by arithmetic operations and control conditional branches. 
 
-The pipeline does perform bypassing of intermediate arithmetic results, but it does not have any form of interlocking. As such, it has two "branch delay slots," which is a fancy way of saying it will execute the next two instructions after a branch because the instructions are already in the pipeline. NOPs can be inserted to avoid side effects, or the code can be structured to take advantage of this. Likewise, loads have 2 cycles of latency.  If you attempt to access a load destination register within two instructions, it will not contain the correct value.
+The pipeline performs bypassing of intermediate arithmetic results.  However, it does not have any form of interlocking. It has two "branch delay slots," which is a fancy way of saying it executes the next two instructions after a branch. NOPs can be inserted to avoid side effects, or the code can be structured to take advantage of this. Also, loads have 2 cycles of latency.  Accessing a load destination register within two instructions will not return the correct value.
 
-Each core utilizes a four stage pipeline:
-* **Instruction fetch** The address of the next instruction is issued to local memory. Local memory is dual ported, so the instruction fetch stage has its own read port.  Local memory has one cycle of latency, so the instruction will be available in the next stage.
-* **Instruction decode** Issues register addresses to the register file and decodes immediate operand.  The register file has one cycle of latency, so the values will be available in the next stage.
-* **Execute** Bypasses register results from later stages of pipeline. Detects branches. Performs arithmetic. Issues read/write requests to data memory (which can either be local or shared memory).  Reads from memory have one cycle of latency and will be available in the next stage.
+Each core has a four stage pipeline:
+* **Instruction fetch** Issues the address of the next instruction to local memory. Local memory is dual ported, and the instruction fetch stage has its own read port.  Local memory has one cycle of latency, so the instruction is available in the next stage.
+* **Instruction decode** Issues register addresses to the register file and decodes the immediate operand.  The register file has one cycle of latency, so the values are available in the next stage.
+* **Execute** Bypasses register results from later stages of pipeline. Detects branches. Performs arithmetic. Issues read/write requests to data memory (which can either be local or shared memory).  Reads from memory have one cycle of latency and are available in the next stage.
 * **Writeback** Selects between arithmetic or memory result, depending on instruction type. Signals writeback to register file.
 
-There is a global stall signal which will disable clocks to the flops between each stage when asserted.  The stall signal is asserted when the pipeline is attempting a data memory access to shared memory (read or write) and the shared_ready signal is not asserted.
+There is a global stall signal which disables clocks to the flops between each stage when asserted.  The pipeline asserts the stall signal when it is attempting to access to shared memory (read or write) and the shared_ready signal is not asserted.
 
 ## Instruction Formats
 
@@ -90,4 +90,4 @@ When the cores come out of reset, each one starts executing code at address 0 in
 
 ## Hardware Mutexes
 
-Writing a one to a hardware mutex location will attempt to acquire it and writing a zero will release it if it is held by the owning core.  A core may read the location to determine if it has acquired the mutex: it will return one if so, zero if not.
+Writing a one to a hardware mutex location attempts to acquire it and writing a zero releases it if it is held by the owning core.  A core may read the location to determine if it has acquired the mutex: it returns one if so, zero if not.
