@@ -84,9 +84,9 @@ There is a global stall signal which disables clocks to the flops between each s
 +------------------+  FFFF
 </pre>
 
-Note that the processor utilizes a Harvard architecture: there are separate buses for instructions and data.  For the most part, the address spaces are the same, except the instruction bus cannot access global memory or device registers.
+The processor uses a Harvard architecture, with separate buses for instructions and data. The address spaces are mostly the same, except the instruction bus cannot access global memory or device registers.
 
-When the cores come out of reset, each one starts executing code at address 0 in their local address space.  A small ROM bootloader at that location copies the main program from global memory into local memory and then executes it.
+When the cores come out of reset, each one starts executing code at address 0 in their local address space.  A small ROM bootloader at that location copies the main program from global memory into local memory and then executes it. This is necessary since the cores cannot execute directly from global memory.
 
 ## Hardware Mutexes
 
