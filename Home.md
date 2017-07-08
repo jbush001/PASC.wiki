@@ -90,4 +90,4 @@ When the cores come out of reset, each one starts executing code at address 0 in
 
 ## Hardware Mutexes
 
-Hardware mutexes are located at addresses 0x3fd and 0x3fe. Writing a one to a hardware mutex location attempts to acquire it and writing a zero releases it if it is held by the owning core.  A core may read the location to determine if it has acquired the mutex: it returns one if so, zero if not.
+Hardware mutexes are located at addresses 0xfffd and 0xfffe. Writing a one to a hardware mutex location attempts to acquire it and writing a zero releases it if it is held by the owning core.  A core may read the location to determine if it has acquired the mutex: it returns one if so, zero if not.
