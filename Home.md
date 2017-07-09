@@ -90,4 +90,15 @@ When the cores come out of reset, each one starts executing code at address 0 in
 
 ## Hardware Mutexes
 
-Hardware mutexes are located at addresses 0xfffd and 0xfffe. Writing a one to a hardware mutex location attempts to acquire it and writing a zero releases it if it is held by the owning core.  A core may read the location to determine if it has acquired the mutex: it returns one if so, zero if not.
+Hardware mutexes are located at addresses 0xfffd and 0xfffe. Writing a one to a hardware mutex location attempts to acquire it and writing a zero releases it if it is held by the owning core.  A core may read the location to determine if it has acquired the mutex: it returns one if so, zero if not. For example:
+
+```asm
+            ldi r0, -2        # semaphore address (0xfffd)
+            ldi r1, 1         # Value to store
+spinlock:   store r1, (r0)    # Try to acquire semaphore
+            load r3, (r0)     # Did we get it?
+            nop               # Delay to wait for load result
+            nop
+            and r3, r3, r3    # Set condition code based on value
+            bzs spinlock      # If the result was zero (no success), busy wait
+```
