@@ -3,7 +3,9 @@ This is a simple multi-core embedded processor. It contains 16 independent RISC 
 
 Each core has 8 general purpose registers, each which contains a 16 bit integer value.  There are also 4 condition code flags (zero, negative, carry, and overflow). These are set by arithmetic operations and control conditional branches. 
 
-The processor has two "branch delay slots," which is a fancy way of saying it executes the next two instructions after a branch. NOPs can be inserted to avoid side effects, or the code can be structured to take advantage of this. Loads have 2 cycles of latency, but the processor does not stall these automatically. Accessing a load destination register within two instructions will not return the correct value.
+The processor does not have interlocks, so some read-after-write dependencies must be handled in software: 
+* The processor has two "branch delay slots," which is a fancy way of saying it executes the next two instructions after a branch. NOPs can be inserted to avoid side effects, or the code can be structured to take advantage of this. 
+* Loads have 2 cycles of latency, but the processor does not stall these automatically. Accessing a load destination register within two instructions will not return the correct value.
 
 Each core has a four stage pipeline:
 * **Instruction fetch** Issues the address of the next instruction to local memory. Local memory is dual ported, and the instruction fetch stage has its own read port.  Local memory has one cycle of latency, so the instruction is available in the next stage.
