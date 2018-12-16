@@ -13,7 +13,7 @@ Each core has a four stage pipeline:
 * **Execute** Bypasses register results from later stages of pipeline. Detects branches. Performs arithmetic. Issues read/write requests to data memory (which can either be local or shared memory).  Reads from memory have one cycle of latency and are available in the next stage.
 * **Writeback** Selects between arithmetic or memory result, depending on instruction type. Signals writeback to register file.
 
-There is a global stall signal which disables clocks to the flops between each stage when asserted.  The pipeline asserts the stall signal when it is attempting to access to shared memory (read or write) and the shared_ready signal is not asserted.
+There is a shared stall signal which disables clocks to the flops between each stage when asserted.  The pipeline asserts the stall signal when it is attempting to access to shared memory (read or write) and the core_enable signal is not asserted.
 
 ## Instruction Formats
 
@@ -80,15 +80,15 @@ There is a global stall signal which disables clocks to the flops between each s
 +------------------+  0010
 |  Local memory    |
 +------------------+  4000
-|  Global memory   |
+|  Shared memory   |
 +------------------+  FC00
 | Device Registers |
 +------------------+  FFFF
 </pre>
 
-The processor uses a Harvard architecture, with separate buses for instructions and data. The address spaces are mostly the same, except the instruction bus cannot access global memory or device registers.
+The processor uses a Harvard architecture, with separate buses for instructions and data. The address spaces are mostly the same, except the instruction bus cannot access shared memory or device registers.
 
-When the cores come out of reset, each one starts executing code at address 0 in their local address space.  A small ROM bootloader at that location copies the main program from global memory into local memory and then executes it. This is necessary since the cores cannot execute directly from global memory.
+When the cores come out of reset, each one starts executing code at address 0 in their local address space.  A small ROM bootloader at that location copies the main program from shared memory into local memory and then executes it. This is necessary since the cores cannot execute directly from shared memory.
 
 ## Hardware Mutexes
 
